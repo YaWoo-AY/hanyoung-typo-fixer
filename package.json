@@ -7,7 +7,9 @@
     "test": "node --test test/",
     "build": "node scripts/build-dict.js",
     "collisions": "node scripts/build-dict.js --collisions",
-    "harness": "node scripts/serve.js ."
+    "harness": "node scripts/serve.js .",
+    "package": "node scripts/package.js",
+    "lint": "npm run package && npx --yes web-ext@latest lint --source-dir dist/unpacked"
   },
   "license": "MIT"
 }

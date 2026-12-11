@@ -74,7 +74,7 @@ src/i18n.js          popup and bubble text in Korean and English
 src/content.js       field detection, suggestion bubble, Space/Enter/IME handling, replace, undo
 src/background.js    default settings
 popup/               toolbar popup (on/off switch, mode picker, 한/EN language toggle)
-scripts/             build-dict.js (word list tool), serve.js (harness server)
+scripts/             build-dict.js (word list tool), serve.js (harness server), package.js (AMO upload zip)
 test/                engine.test.js (node:test), harness.html (try it in any browser)
 ```
 
@@ -88,9 +88,23 @@ npm run harness                              # then open http://localhost:5178/t
 npm run build -- path/to/wordlist.txt        # merge a bigger English list into src/dict-en.js
 npm run build -- words.txt --top 20000       #   ...only the first 20k entries
 npm run collisions                           # list English words that also type as clean Hangul
+npm run package                              # build dist/hanyoung-typo-fixer-<version>.zip (Node 22+)
+npm run lint                                 # package, then run Mozilla's add-on linter on it
 ```
 
 After adding words, run `npm run collisions`. Any result that is a real Korean word belongs in `src/dict-ko.js`. If it's missing, typing that Korean word would be "corrected" into English.
+
+## Publishing to Firefox Add-ons (AMO)
+
+1. Bump `version` in `manifest.json` (and `package.json`). AMO rejects a version it has already seen.
+2. `npm run lint`. Fix any errors. Warnings are worth reading too.
+3. Sign in at https://addons.mozilla.org/developers/ and choose **Submit a New Add-on**, or **Upload New Version** for an update.
+   - **On this site** lists it publicly after review.
+   - **On your own** signs it for self-distribution without a public listing.
+4. Upload `dist/hanyoung-typo-fixer-<version>.zip`. Source code isn't requested: nothing is minified or bundled.
+5. For the listing, use category *Language Support*, license *MIT*, and homepage = this repo. Note that no data is collected; the manifest declares `data_collection_permissions: none`. Reviewers will ask why it runs on all sites: it has to read the word you're typing in any text field, and it does that on your device only.
+
+The add-on ID (`hanyoung-typo-fixer@yawoo-ay.github.io`) is permanent once submitted, so don't change it afterwards.
 
 ## Known limitations
 

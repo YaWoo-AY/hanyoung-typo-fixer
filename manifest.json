@@ -3,10 +3,14 @@
   "name": "한/영 Typo Fixer",
   "version": "1.0.0",
   "description": "Fixes words typed with the wrong Korean/English keyboard layout (dkssud → 안녕, ㅗ디ㅣㅐ → hello). Works fully offline.",
+  "homepage_url": "https://github.com/YaWoo-AY/hanyoung-typo-fixer",
   "browser_specific_settings": {
     "gecko": {
-      "id": "hanyoung-fix@example.local",
-      "strict_min_version": "109.0"
+      "id": "hanyoung-typo-fixer@yawoo-ay.github.io",
+      "strict_min_version": "109.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   },
   "icons": {

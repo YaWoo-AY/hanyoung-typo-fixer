@@ -39,6 +39,8 @@ Pieces that don't depend on each other (e.g. dictionary work and popup changes) 
 - `npm run harness`: static server on port 5178 for `test/harness.html`.
 - `npm run collisions`: English words that type as clean Hangul.
 - `npm run build -- words.txt [--top N]`: merge a word list into dict-en.
+- `npm run package`: build the AMO upload zip in `dist/` (runtime files only). `npm run lint` packages it, then runs `web-ext lint`.
+- The add-on ID in manifest.json is permanent once on AMO. Bump `version` for every upload.
 
 ## Testing gotchas
 - In the browser pane, a `type` action sends the whole string as one `insertText`. Press Space and Enter with a separate `key` action, or the triggers won't fire.
