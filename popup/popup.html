@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <img src="../icons/icon.svg" alt="" width="24" height="24">
+    <h1>한/영 Typo Fixer</h1>
+    <div class="lang" role="radiogroup" id="lang" data-i18n-label="langLabel">
+      <button type="button" role="radio" data-lang="ko" lang="ko">한</button>
+      <button type="button" role="radio" data-lang="en" lang="en">EN</button>
+    </div>
+  </header>
+
+  <label class="row">
+    <span class="text">
+      <span class="title" data-i18n="enabledTitle"></span>
+      <span class="hint" data-i18n="enabledHint"></span>
+    </span>
+    <input type="checkbox" id="enabled" class="switch">
+  </label>
+
+  <fieldset class="modes" id="modes">
+    <legend class="title" data-i18n="modeTitle"></legend>
+    <label class="mode">
+      <input type="radio" name="mode" value="suggest">
+      <span><span class="title" data-i18n="suggestTitle"></span><span class="hint" data-i18n-html="suggestHint"></span></span>
+    </label>
+    <label class="mode">
+      <input type="radio" name="mode" value="space">
+      <span><span class="title" data-i18n="spaceTitle"></span><span class="hint" data-i18n="spaceHint"></span></span>
+    </label>
+  </fieldset>
+
+  <p class="example"><code>dkssud</code> → 안녕 &nbsp;·&nbsp; <code>ㅗ디ㅣㅐ</code> → hello</p>
+  <p class="foot" data-i18n="foot"></p>
+
+  <script src="../src/i18n.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

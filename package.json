@@ -1,0 +1,13 @@
+{
+  "name": "hanyoung-typo-fixer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Firefox extension that fixes Korean/English keyboard layout typos offline",
+  "scripts": {
+    "test": "node --test test/",
+    "build": "node scripts/build-dict.js",
+    "collisions": "node scripts/build-dict.js --collisions",
+    "harness": "node scripts/serve.js ."
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>한/영 Typo Fixer — test harness</title>
+<style>
+  body { font: 14px system-ui, sans-serif; max-width: 640px; margin: 24px auto; padding: 0 16px; }
+  label { display: block; margin: 14px 0 4px; font-weight: 600; }
+  input, textarea, [contenteditable] { width: 100%; box-sizing: border-box; padding: 6px; font: inherit; border: 1px solid #999; border-radius: 4px; }
+  [contenteditable] { min-height: 2.2em; }
+  .skip { background: #fff4f4; }
+</style>
+</head>
+<body>
+<h1>Harness</h1>
+<p>Loads the extension's content scripts without Firefox (no <code>browser</code> API).
+Mode: <a href="?mode=suggest">suggest</a> · <a href="?mode=space">space</a> · Bubble language: <a href="?lang=ko">한</a> · <a href="?lang=en">EN</a>
+(current: <b id="mode"></b>)</p>
+
+<label for="t1">input type=text</label>        <input id="t1" type="text">
+<label for="t2">input type=search</label>      <input id="t2" type="search">
+<label for="t3">textarea</label>               <textarea id="t3" rows="3"></textarea>
+<label>contenteditable</label>                 <div id="ce" contenteditable="true"></div>
+<form id="login" onsubmit="return false">
+  <label for="u1">login form username (no suggestion bubble)</label> <input id="u1" name="username" type="text">
+  <label for="u2">login form password</label> <input id="u2" type="password">
+</form>
+<label for="p1">password (ignored)</label>     <input id="p1" type="password" class="skip">
+<label for="e1">email (ignored)</label>        <input id="e1" type="email" class="skip">
+<label>contenteditable &lt;pre&gt; (ignored)</label><pre id="pre" contenteditable="true" class="skip"></pre>
+
+<script src="../src/hangul.js"></script>
+<script src="../src/dict-en.js"></script>
+<script src="../src/dict-ko.js"></script>
+<script src="../src/detector.js"></script>
+<script src="../src/i18n.js"></script>
+<script src="../src/content.js"></script>
+<script>
+  const mode = new URLSearchParams(location.search).get("mode");
+  if (mode) window.__hanyoungSettings.mode = mode;
+  const lang = new URLSearchParams(location.search).get("lang");
+  if (lang) window.__hanyoungSettings.lang = lang;
+  document.getElementById("mode").textContent = window.__hanyoungSettings.mode;
+</script>
+</body>
+</html>
