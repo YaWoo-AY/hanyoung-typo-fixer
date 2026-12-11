@@ -195,13 +195,24 @@
       if (host && host.isConnected) return;
       host = document.createElement("hanyoung-suggest");
       root = host.attachShadow({ mode: "closed" });
-      root.innerHTML = `<style>${CSS}</style>
-        <div class="b" role="status" aria-live="polite">
-          <div class="top"><span class="i">⇄</span><span class="w"></span><span class="why"></span></div>
-          <div class="k"><kbd>Tab</kbd> <span class="acc"></span> · <kbd>Esc</kbd> <span class="dis"></span></div>
-        </div>`;
-      box = root.querySelector(".b");
-      word = root.querySelector(".w");
+      // Built with DOM calls, not innerHTML (AMO's linter flags any innerHTML assignment).
+      const el = (tag, cls, text) => {
+        const n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text) n.textContent = text;
+        return n;
+      };
+      const style = el("style", "", CSS);
+      word = el("span", "w");
+      box = el("div", "b");
+      box.setAttribute("role", "status");
+      box.setAttribute("aria-live", "polite");
+      const top = el("div", "top");
+      top.append(el("span", "i", "⇄"), word, el("span", "why"));
+      const keys = el("div", "k");
+      keys.append(el("kbd", "", "Tab"), " ", el("span", "acc"), " · ", el("kbd", "", "Esc"), " ", el("span", "dis"));
+      box.append(top, keys);
+      root.append(style, box);
       document.documentElement.appendChild(host);
     }
 

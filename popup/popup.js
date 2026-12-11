@@ -14,12 +14,24 @@ const $langButtons = [...document.querySelectorAll("#lang button")];
 
 let current = { ...DEFAULTS };
 
-/** Fill every [data-i18n] / [data-i18n-html] element from the string table. */
+/** Elements for the {slot}s in TEMPLATE strings (built with DOM calls: AMO's linter flags innerHTML). */
+const SLOTS = {
+  tab: () => Object.assign(document.createElement("kbd"), { textContent: "Tab" }),
+  esc: () => Object.assign(document.createElement("kbd"), { textContent: "Esc" }),
+  maybe: () => Object.assign(document.createElement("b"), { className: "maybe", textContent: "?" }),
+};
+
+/** Replace el's content with `template`, turning {tab}/{esc}/{maybe} into elements. */
+function fillTemplate(el, template) {
+  el.replaceChildren(...template.split(/\{(\w+)\}/).map((part, i) => (i % 2 ? SLOTS[part]() : part)));
+}
+
+/** Fill every [data-i18n] / [data-i18n-template] element from the string table. */
 function translate(lang) {
   const t = I18n.strings(lang);
   document.documentElement.lang = I18n.resolveLang(lang);
   for (const el of document.querySelectorAll("[data-i18n]")) el.textContent = t[el.dataset.i18n];
-  for (const el of document.querySelectorAll("[data-i18n-html]")) el.innerHTML = t[el.dataset.i18nHtml]; // constants only
+  for (const el of document.querySelectorAll("[data-i18n-template]")) fillTemplate(el, t[el.dataset.i18nTemplate]);
   for (const el of document.querySelectorAll("[data-i18n-label]")) el.setAttribute("aria-label", t[el.dataset.i18nLabel]);
 }
 
