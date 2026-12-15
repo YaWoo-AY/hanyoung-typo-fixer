@@ -1,5 +1,7 @@
 # 한/영 Typo Fixer (Firefox)
 
+**[Install from Firefox Add-ons](https://addons.mozilla.org/firefox/addon/%ED%95%9C-%EC%98%81-typo-fixer/)** (Firefox 140+, desktop and Android)
+
 Fixes words typed with the wrong keyboard layout as you type:
 
 | You typed | Becomes | Why |
@@ -8,9 +10,9 @@ Fixes words typed with the wrong keyboard layout as you type:
 | `ㅗ디ㅣㅐ` | hello | Korean IME on, meant English |
 | `솓` | the | Korean IME on, meant English |
 
-Everything runs locally. There are no network requests and no analytics, and nothing you type is stored. The only permission it asks for is `storage`, which holds your two settings.
+Everything runs locally. There are no network requests and no analytics, and nothing you type is stored. The only permission it asks for is `storage`, which holds your settings.
 
-## Install (temporary, for development)
+## Install from source (temporary, for development)
 
 1. Open Firefox and go to `about:debugging#/runtime/this-firefox`.
 2. Click **Load Temporary Add-on…**.
